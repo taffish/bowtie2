@@ -1,0 +1,60 @@
+#!/bin/sh
+set -eu
+
+show_help() {
+    cat <<'EOF'
+taf-bowtie2 wraps the Bowtie 2 command suite.
+
+Usage:
+  taf-bowtie2 [BOWTIE2-ARGS...]
+  taf-bowtie2 bowtie2 [BOWTIE2-ARGS...]
+  taf-bowtie2 bowtie2-build [BUILD-ARGS...] <REFERENCE> <INDEX_PREFIX>
+  taf-bowtie2 bowtie2-inspect [INSPECT-ARGS...] <INDEX_PREFIX>
+
+Commands:
+  bowtie2          Align reads to a Bowtie 2 index and write SAM output
+  bowtie2-build    Build a Bowtie 2 index from FASTA reference sequences
+  bowtie2-inspect  Inspect or extract information from a Bowtie 2 index
+
+Examples:
+  taf-bowtie2 --version
+  taf-bowtie2 bowtie2 --help
+  taf-bowtie2 bowtie2-build reference.fa reference_index
+  taf-bowtie2 -x reference_index -U reads.fq -S aligned.sam
+  taf-bowtie2 bowtie2-inspect --summary reference_index
+
+Notes:
+  Options passed directly to taf-bowtie2 are treated as bowtie2 options.
+  Use an explicit command for bowtie2-build and bowtie2-inspect.
+EOF
+}
+
+case "${1:-}" in
+    "")
+        show_help
+        exit 0
+        ;;
+    -h|--help|help)
+        show_help
+        exit 0
+        ;;
+    -v|--version|version)
+        bowtie2 --version
+        exit 0
+        ;;
+    bowtie2|bowtie2-build|bowtie2-inspect|bowtie2-align-s|bowtie2-align-l|bowtie2-build-s|bowtie2-build-l|bowtie2-inspect-s|bowtie2-inspect-l)
+        exec "$@"
+        ;;
+    -*)
+        exec bowtie2 "$@"
+        ;;
+esac
+
+if command -v "$1" >/dev/null 2>&1; then
+    exec "$@"
+fi
+
+echo "taf-bowtie2: command not found in the container: $1" >&2
+echo >&2
+show_help >&2
+exit 127

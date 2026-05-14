@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/bowtie2:2.5.5-r1>
+taf-bowtie2-entrypoint ::*ARGV*::
