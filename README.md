@@ -1,34 +1,33 @@
-# taf-bowtie2
+# Bowtie 2
 
-TAFFISH wrapper for [Bowtie 2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml),
-a fast and memory-efficient aligner for sequencing reads against long reference
-genomes.
+Bowtie 2 aligns single-end or paired-end reads to an indexed reference genome and writes SAM alignments.
 
-This repository packages upstream Bowtie 2 2.5.5 as a TAFFISH tool app. It
-uses the official upstream Linux release archive for each target architecture
-and exposes `bowtie2`, `bowtie2-build`, and `bowtie2-inspect` through a
-portable Debian 12 container image.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bowtie2` · `2.5.5-r1` · [Upstream](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml) · [TAFFISH Hub](https://taffish.github.io/en/apps/bowtie2/2.5.5-r1/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install bowtie2
-```
-
-Install the exact release:
-
-```sh
 taf install bowtie2 2.5.5-r1
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Place `reference.fa` in a writable directory with no existing `reference_index` files.
 
 ```sh
-taf install --from .
+taf-bowtie2-v2.5.5-r1 bowtie2-build reference.fa reference_index
 ```
+
+Look for the Bowtie 2 index files with the `reference_index` prefix in that directory.
 
 ## Usage
 
@@ -98,7 +97,62 @@ taf-bowtie2 bowtie2 --help
 taf-bowtie2 bowtie2 --version
 ```
 
-## Package
+### TAFFISH help
+
+```sh
+taf-bowtie2-v2.5.5-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/bowtie2/2.5.5-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+The alignment examples refer to the index by its shared filename prefix and write SAM files. Input reads may be single-end or paired-end. Bowtie 2 also accepts gzip- or bzip2-compressed FASTQ and FASTA.
+
+## Technical Details
+
+Release: [v2.5.5-r1](https://github.com/taffish/bowtie2/tree/v2.5.5-r1) · [Package manifest](https://github.com/taffish/bowtie2/blob/aed37dd5e60ff98695167d6c53baf972cbb5c92d/taffish.toml) · Image: `ghcr.io/taffish/bowtie2:2.5.5-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [Bowtie 2](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml),
+a fast and memory-efficient aligner for sequencing reads against long reference
+genomes.
+
+This repository packages upstream Bowtie 2 2.5.5 as a TAFFISH tool app. It
+uses the official upstream Linux release archive for each target architecture
+and exposes `bowtie2`, `bowtie2-build`, and `bowtie2-inspect` through a
+portable Debian 12 container image.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install bowtie2
+```
+
+Install the exact release:
+
+```sh
+taf install bowtie2 2.5.5-r1
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: bowtie2
@@ -108,7 +162,10 @@ kind: tool
 image: ghcr.io/taffish/bowtie2:2.5.5-r1
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the official Bowtie 2 2.5.5 Linux release archive
@@ -166,18 +223,10 @@ image exposes the Bowtie 2 command suite, that the reported upstream version is
 strictly 2.5.5, and that a minimal local index/build/align/inspect workflow
 actually runs.
 
-## Upstream
+</details>
 
-- Project: Bowtie 2
-- Homepage: <https://bowtie-bio.sourceforge.net/bowtie2/index.shtml>
-- Source: <https://github.com/BenLangmead/bowtie2>
-- Releases: <https://github.com/BenLangmead/bowtie2/releases>
-- Downloads: <https://github.com/BenLangmead/bowtie2/releases/tag/v2.5.5>
-- SourceForge mirror: <https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.5.5/>
-- Upstream license: GPL-3.0-or-later
-- Citation: Langmead and Salzberg 2012, doi:10.1038/nmeth.1923, PMID:22388286
-
-## Maintainer Notes
+<details>
+<summary>Maintainer Notes</summary>
 
 Useful checks before publishing:
 
@@ -192,6 +241,31 @@ docker run --rm ghcr.io/taffish/bowtie2:2.5.5-r1 taf-bowtie2-entrypoint --versio
 docker run --rm ghcr.io/taffish/bowtie2:2.5.5-r1 bowtie2-build --help
 ```
 
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: GPL-3.0-or-later.
+
+### Upstream
+
+- Project: Bowtie 2
+- Homepage: <https://bowtie-bio.sourceforge.net/bowtie2/index.shtml>
+- Source: <https://github.com/BenLangmead/bowtie2>
+- Releases: <https://github.com/BenLangmead/bowtie2/releases>
+- Downloads: <https://github.com/BenLangmead/bowtie2/releases/tag/v2.5.5>
+- SourceForge mirror: <https://sourceforge.net/projects/bowtie-bio/files/bowtie2/2.5.5/>
+- Upstream license: GPL-3.0-or-later
+- Citation: Langmead and Salzberg 2012, doi:10.1038/nmeth.1923, PMID:22388286
+
+### Packaging and third-party terms
+
 The repository wrapper files are licensed under Apache-2.0. Upstream Bowtie 2
 is distributed under the GPL-3.0-or-later license, and third-party runtime
 components are distributed under their own upstream licenses.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
