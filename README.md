@@ -8,6 +8,14 @@ Bowtie 2 aligns single-end or paired-end reads to an indexed reference genome an
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+Bowtie 2 version 2.5.5 provides three main commands. The launcher shows help without arguments.
+
+- `bowtie2` handles alignment options and writes SAM output.
+- `bowtie2-build` creates indexes from reference FASTA files.
+- `bowtie2-inspect` reports index details or recovers reference sequences.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
