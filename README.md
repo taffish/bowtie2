@@ -2,9 +2,14 @@
 
 Bowtie 2 aligns single-end or paired-end reads to an indexed reference genome and writes SAM alignments.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+Bowtie 2 is developed by the [Bowtie 2 project](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `bowtie2` · `2.5.5-r1` · [Upstream](https://bowtie-bio.sourceforge.net/bowtie2/index.shtml) · [TAFFISH Hub](https://taffish.github.io/en/apps/bowtie2/2.5.5-r1/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `bowtie2` · `2.5.5-r1`
+
+📖 **Usage guide** — Explore commands and parameters on [TAFFISH Hub](https://taffish.github.io/en/apps/bowtie2/2.5.5-r1/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/bowtie2) and [GHCR](https://github.com/taffish/bowtie2/pkgs/container/bowtie2).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
